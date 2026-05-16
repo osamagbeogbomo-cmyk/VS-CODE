@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Studio Code</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+</head>
+<body>
+
+<div class="vsc-root">
+
+  <!-- TITLE BAR -->
+  <div class="vsc-titlebar">
+    <div class="title-menu">
+      <div class="title-logo">
+        <i class="codicon codicon-vscode"></i>
+      </div>
+      <div class="menu-item">
+        <span id="menu-file">File</span>
+        <div class="dropdown" id="dropdown-file">
+          <div class="dropdown-item">New Text File <span class="shortcut">Ctrl+N</span></div>
+          <div class="dropdown-item">New File... <span class="shortcut">Ctrl+Alt+Windows+N</span></div>
+          <div class="dropdown-item">New Window <span class="shortcut">Ctrl+Shift+N</span></div>
+          <div class="dropdown-sep"></div>
+          <div class="dropdown-item">Open File... <span class="shortcut">Ctrl+O</span></div>
+          <div class="dropdown-item">Open Folder... <span class="shortcut">Ctrl+K Ctrl+O</span></div>
+          <div class="dropdown-sep"></div>
+          <div class="dropdown-item">Save <span class="shortcut">Ctrl+S</span></div>
+          <div class="dropdown-item">Save As... <span class="shortcut">Ctrl+Shift+S</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-edit">Edit</span>
+        <div class="dropdown" id="dropdown-edit">
+          <div class="dropdown-item">Undo <span class="shortcut">Ctrl+Z</span></div>
+          <div class="dropdown-item">Redo <span class="shortcut">Ctrl+Y</span></div>
+          <div class="dropdown-sep"></div>
+          <div class="dropdown-item">Cut <span class="shortcut">Ctrl+X</span></div>
+          <div class="dropdown-item">Copy <span class="shortcut">Ctrl+C</span></div>
+          <div class="dropdown-item">Paste <span class="shortcut">Ctrl+V</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-selection">Selection</span>
+        <div class="dropdown" id="dropdown-selection">
+          <div class="dropdown-item">Select All <span class="shortcut">Ctrl+A</span></div>
+          <div class="dropdown-item">Expand Selection <span class="shortcut">Shift+Alt+Right</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-view">View</span>
+        <div class="dropdown" id="dropdown-view">
+          <div class="dropdown-item">Command Palette... <span class="shortcut">Ctrl+Shift+P</span></div>
+          <div class="dropdown-sep"></div>
+          <div class="dropdown-item">Appearance</div>
+          <div class="dropdown-item">Editor Layout</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-go">Go</span>
+        <div class="dropdown" id="dropdown-go">
+          <div class="dropdown-item">Back <span class="shortcut">Alt+Left</span></div>
+          <div class="dropdown-item">Forward <span class="shortcut">Alt+Right</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-run">Run</span>
+        <div class="dropdown" id="dropdown-run">
+          <div class="dropdown-item">Start Debugging <span class="shortcut">F5</span></div>
+          <div class="dropdown-item">Run Without Debugging <span class="shortcut">Ctrl+F5</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-terminal">Terminal</span>
+        <div class="dropdown" id="dropdown-terminal">
+          <div class="dropdown-item">New Terminal <span class="shortcut">Ctrl+Shift+`</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span id="menu-help">Help</span>
+        <div class="dropdown" id="dropdown-help">
+          <div class="dropdown-item">Welcome</div>
+          <div class="dropdown-item">Documentation</div>
+          <div class="dropdown-item">Keyboard Shortcuts Reference</div>
+        </div>
+      </div>
+    </div>
+    <div class="title-center">Visual Studio Code — VSCODE-CLONE</div>
+    <div class="title-controls">
+      <button class="title-btn" id="btn-theme-toggle" title="Toggle Light/Dark Mode" onclick="toggleTheme()">
+        <i class="codicon codicon-color-mode"></i>
+      </button>
+      <div class="window-controls">
+        <button class="win-btn" title="Minimize"><i class="codicon codicon-chrome-minimize"></i></button>
+        <button class="win-btn" title="Maximize"><i class="codicon codicon-chrome-maximize"></i></button>
+        <button class="win-btn btn-close" title="Close"><i class="codicon codicon-chrome-close"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vsc-body">
+
+    <!-- ACTIVITY BAR -->
+    <div class="activity-bar">
+      <div class="activity-top">
+        <div class="activ-icon active" data-panel="explorer" title="Explorer (Ctrl+Shift+E)">
+          <i class="codicon codicon-files"></i>
+        </div>
+        <div class="activ-icon" data-panel="search" title="Search (Ctrl+Shift+F)">
+          <i class="codicon codicon-search"></i>
+        </div>
+        <div class="activ-icon" data-panel="git" title="Source Control (Ctrl+Shift+G)">
+          <i class="codicon codicon-source-control"></i>
+          <span class="badge">3</span>
+        </div>
+        <div class="activ-icon" data-panel="debug" title="Run and Debug (Ctrl+Shift+D)">
+          <i class="codicon codicon-debug-alt"></i>
+        </div>
+        <div class="activ-icon" data-panel="extensions" title="Extensions (Ctrl+Shift+X)">
+          <i class="codicon codicon-extensions"></i>
+        </div>
+      </div>
+      <div class="activity-bottom">
+        <div class="activ-icon" title="Accounts">
+          <i class="codicon codicon-account"></i>
+        </div>
+        <div class="activ-icon" title="Manage">
+          <i class="codicon codicon-settings-gear"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span id="sidebar-title">EXPLORER</span>
+        <div class="sidebar-header-actions">
+          <button title="New File" onclick="createNewFile()">
+            <i class="codicon codicon-new-file"></i>
+          </button>
+          <button title="New Folder" onclick="createNewFolder()">
+            <i class="codicon codicon-new-folder"></i>
+          </button>
+          <button title="Refresh" onclick="refreshExplorer()">
+            <i class="codicon codicon-refresh"></i>
+          </button>
+          <button title="Collapse All" onclick="collapseAll()">
+            <i class="codicon codicon-collapse-all"></i>
+          </button>
+        </div>
+      </div>
+      <div class="sidebar-body" id="sidebar-body"></div>
+    </div>
+
+    <!-- SIDEBAR RESIZE HANDLE -->
+    <div class="resize-handle-h" id="sidebar-resize"></div>
+
+    <!-- WORKBENCH -->
+    <div class="vsc-workbench">
+      <div class="editor-group" id="editor-group">
+        <div class="tab-bar" id="tab-bar"></div>
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="editor-area" id="editor-area">
+          <!-- Monaco loaded here -->
+        </div>
+      </div>
+
+      <div class="resize-handle-v" id="panel-resize"></div>
+
+      <!-- PANEL -->
+      <div class="panel" id="panel">
+        <div class="panel-tab-bar">
+          <div class="panel-tab active" data-tab="TERMINAL">TERMINAL</div>
+          <div class="panel-tab" data-tab="PROBLEMS">PROBLEMS</div>
+          <div class="panel-tab" data-tab="OUTPUT">OUTPUT</div>
+          <div class="panel-tab" data-tab="DEBUG">DEBUG CONSOLE</div>
+          <div class="panel-actions">
+            <button title="Split Terminal"><i class="codicon codicon-split-horizontal"></i></button>
+            <button title="Kill Terminal"><i class="codicon codicon-trash"></i></button>
+            <button title="Maximize Panel"><i class="codicon codicon-chevron-up"></i></button>
+            <button title="Close Panel" onclick="togglePanel()"><i class="codicon codicon-close"></i></button>
+          </div>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar" id="status-bar">
+    <div class="status-left">
+      <div class="status-item" title="Remote Window">
+        <i class="codicon codicon-remote"></i>
+      </div>
+      <div class="status-item" title="Source Control">
+        <i class="codicon codicon-git-branch"></i>
+        main*
+      </div>
+      <div class="status-item" title="Problems">
+        <i class="codicon codicon-error"></i> 0
+        <i class="codicon codicon-warning"></i> 2
+      </div>
+    </div>
+    <div class="status-right">
+      <div class="status-item" id="status-cursor">Ln 1, Col 1</div>
+      <div class="status-item">Spaces: 2</div>
+      <div class="status-item">UTF-8</div>
+      <div class="status-item">CRLF</div>
+      <div class="status-item" id="status-lang">Plain Text</div>
+      <div class="status-item">
+        <i class="codicon codicon-feedback"></i>
+      </div>
+      <div class="status-item" title="Notifications">
+        <i class="codicon codicon-bell"></i>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmd-overlay" id="cmd-overlay">
+  <div class="cmd-palette">
+    <input class="cmd-input" id="cmd-input" placeholder="> Type a command..." autocomplete="off">
+    <div class="cmd-list" id="cmd-list"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION AREA -->
+<div class="notif-area" id="notif-area"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
